@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="optionsTitle">简阅 - AI 智能总结 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options">
+    <header class="options-header">
+      <h1 data-i18n="optionsTitle">🦐 AI 智能总结 · 设置</h1>
+      <p class="subtitle" data-i18n="optionsSubtitle">配置 DeepSeek API 密钥以启用 AI 总结功能</p>
+    </header>
+
+    <section class="options-section">
+      <h2 data-i18n="optionsApiSection">🔑 API 配置</h2>
+      <div class="form-group">
+        <label for="apiKey" data-i18n="optionsApiLabel">DeepSeek API Key</label>
+        <div class="input-row">
+          <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+          <button id="toggleVisibility" class="toggle-btn" title="Show/Hide">👁️</button>
+        </div>
+        <p class="help-text" data-i18n="optionsApiHelp">在 platform.deepseek.com 创建 API Key</p>
+      </div>
+      <button id="saveBtn" class="save-btn" data-i18n="optionsSaveBtn">💾 保存设置</button>
+      <span id="saveStatus" class="save-status"></span>
+    </section>
+
+    <section class="options-section">
+      <h2 data-i18n="optionsUsageTitle">📊 使用说明</h2>
+      <div class="usage-guide">
+        <div class="guide-item"><span class="guide-icon">🖱️</span><div><strong data-i18n="optionsUsage1Title">选中文字 → 右键总结</strong><p data-i18n="optionsUsage1Desc">在任意网页选中文字，右键点击「AI 总结选中内容」</p></div></div>
+        <div class="guide-item"><span class="guide-icon">📄</span><div><strong data-i18n="optionsUsage2Title">右键 → 总结当前页面</strong><p data-i18n="optionsUsage2Desc">在网页空白处右键，自动提取页面正文并总结</p></div></div>
+        <div class="guide-item"><span class="guide-icon">🔌</span><div><strong data-i18n="optionsUsage3Title">点击图标 → 快捷操作</strong><p data-i18n="optionsUsage3Desc">点击工具栏图标，一键总结或粘贴文字</p></div></div>
+      </div>
+    </section>
+
+    <section class="options-section">
+      <h2 data-i18n="optionsFeeTitle">💰 费用说明</h2>
+      <div class="fee-info">
+        <p data-i18n="optionsFee1">DeepSeek Chat API 定价: ¥1 / 100万 tokens</p>
+        <p data-i18n="optionsFee2">一次总结约消耗 500-1500 tokens，成本约 ¥0.001</p>
+        <p data-i18n="optionsFee3">充值 ¥10 可用约 10000 次</p>
+      </div>
+    </section>
+
+    <footer class="options-footer">
+      <p>简阅 - AI 智能总结 v1.5.1</p>
+    </footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="appName">简阅 - AI 智能总结</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-icon">🦐</div>
+      <h1 data-i18n="appName">简阅 - AI 智能总结</h1>
+      <span id="quotaBadge" class="quota-badge">10/10</span>
+    </header>
+
+    <div id="sourceInfo" class="source-info hidden">
+      <span class="source-type" id="sourceType"></span>
+      <span class="source-text" id="sourceText"></span>
+      <span class="source-chars" id="sourceChars"></span>
+    </div>
+
+    <div id="manualInput" class="manual-input hidden">
+      <textarea id="textInput" data-i18n-placeholder="pastePlaceholder" placeholder="粘贴任意文字，我来帮你总结..."></textarea>
+    </div>
+
+    <div id="previewArea" class="preview-area hidden">
+      <div class="preview-content" id="previewContent"></div>
+    </div>
+
+    <div class="mode-bar">
+      <span class="mode-label" data-i18n="modeLabel">总结模式</span>
+      <div class="mode-options" id="modeOptions">
+        <button class="mode-btn" data-mode="bullets" data-i18n="modeBullets">📋 关键点</button>
+        <button class="mode-btn active" data-mode="brief" data-i18n="modeBrief">📝 一段话</button>
+        <button class="mode-btn" data-mode="detailed" data-i18n="modeDetailed">📊 详细</button>
+      </div>
+      <button id="langToggle" class="lang-toggle" title="切换 AI 输出语言">中</button>
+    </div>
+
+    <div id="apiKeyWarning" class="api-key-warning hidden">
+      ⚠️ <span data-i18n="apiKeyWarning">请先设置 DeepSeek API Key，否则无法使用总结功能</span>
+      (<a href="#" id="goSettings" data-i18n="apiKeyWarningLink">设置</a>)
+    </div>
+
+    <div class="action-bar">
+      <button id="summarizeBtn" class="btn btn-primary" disabled>
+        <span data-i18n="startSummarize">✨ 开始总结</span>
+      </button>
+    </div>
+
+    <div id="loadingArea" class="loading-area hidden">
+      <div class="spinner"></div>
+      <span class="loading-text" id="loadingText" data-i18n="aiAnalyzing">AI 正在分析...</span>
+      <span class="loading-sub" id="loadingSub"></span>
+    </div>
+
+    <div id="resultArea" class="result-area hidden">
+      <div class="result-header">
+        <span class="result-title" data-i18n="resultTitle">📊 总结结果</span>
+        <span class="result-tags">
+          <span class="result-model">DeepSeek Chat</span>
+          <span id="cacheBadge" class="result-model hidden" data-i18n="cacheBadge">⚡ 缓存</span>
+        </span>
+      </div>
+      <div class="result-card" id="resultCard">
+        <div class="result-content" id="resultContent"></div>
+        <div class="cursor-blink" id="cursorBlink">|</div>
+      </div>
+      <div class="result-actions">
+        <button id="copyBtn" class="btn btn-outline" disabled data-i18n="copyBtn">📋 复制</button>
+        <button id="exportBtn" class="btn btn-outline" disabled data-i18n="exportBtn">📥 导出MD</button>
+        <button id="newSummaryBtn" class="btn btn-outline hidden" data-i18n="newSummaryBtn">🔄 重新总结</button>
+      </div>
+    </div>
+
+    <div id="errorArea" class="error-area hidden">
+      <div class="error-card" id="errorMessage"></div>
+    </div>
+
+    <footer class="footer">
+      <span data-i18n="footerText">Ctrl+Shift+S 快捷键总结 · DeepSeek 驱动</span>
+    </footer>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

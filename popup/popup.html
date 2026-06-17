@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="appName">简阅 - AI 智能总结</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <div class="popup-header">
+      <span class="popup-icon">🦐</span>
+      <span class="popup-title" data-i18n="appName">简阅 - AI 智能总结</span>
+    </div>
+    <div class="popup-body">
+      <button id="summarizePageBtn" class="popup-btn" data-i18n="popupSummarizePage">
+        📄 总结当前页面
+      </button>
+      <div class="popup-divider">
+        <span data-i18n="popupOr">或者</span>
+      </div>
+      <button id="openSidePanelBtn" class="popup-btn secondary" data-i18n="popupOpenPanel">
+        📝 打开侧边栏 · 粘贴文字
+      </button>
+    </div>
+    <div class="popup-footer">
+      <span id="quotaDisplay">今日剩余: 10/10</span>
+      <a href="#" id="settingsLink" class="settings-link" data-i18n="popupSettings">⚙️ 设置</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
